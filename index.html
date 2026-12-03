@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Warkop Asoy — Kopi Tubruk, Mie Dok-Dok & Ruang Nongkrong Vintage</title>
+  
+  <!-- Google Fonts untuk Nuansa Vintage & Mesin Tik -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            krem: '#F4ECD8',
+            kremTua: '#E6D8B8',
+            kopi: '#2C1E16',
+            kopiSedang: '#4A3222',
+            hijauBotol: '#1E463A',
+            oranyeBata: '#C85A32',
+            emasPudar: '#B8860B',
+            kertasNota: '#FAF6EB'
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'serif'],
+            serif: ['"Lora"', 'serif'],
+            mono: ['"Courier Prime"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Tekstur Kertas Koran Vintage */
+    body {
+      background-color: #F4ECD8;
+      color: #2C1E16;
+      background-image: 
+        radial-gradient(rgba(44, 30, 22, 0.06) 1px, transparent 0),
+        radial-gradient(rgba(200, 90, 50, 0.04) 1px, transparent 0);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+
+    /* Bingkai Poster Klasik */
+    .vintage-border {
+      border: 2px solid #2C1E16;
+      box-shadow: 5px 5px 0px #2C1E16;
+      transition: all 0.2s ease;
+    }
+
+    .vintage-border-hover:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 7px 7px 0px #C85A32;
+    }
+
+    .double-frame {
+      border: 3px double #2C1E16;
+      outline: 1px solid #2C1E16;
+      outline-offset: 4px;
+    }
+
+    /* Efek Sobekan Kertas Nota */
+    .receipt-edge {
+      background: linear-gradient(-45deg, transparent 8px, #FAF6EB 0), 
+                  linear-gradient(45deg, transparent 8px, #FAF6EB 0);
+      background-repeat: repeat-x;
+      background-position: left bottom;
+      background-size: 16px 16px;
+    }
+
+    /* Animasi Piringan Hitam */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .vinyl-spin {
+      animation: spinSlow 6s linear infinite;
+    }
+    .vinyl-paused {
+      animation-play-state: paused;
+    }
+
+    /* Pola Tegel Kunci Klasik untuk Banner */
+    .tegel-pattern {
+      background-color: #1E463A;
+      background-image: repeating-linear-gradient(
+        45deg,
+        rgba(244, 236, 216, 0.05) 0px,
+        rgba(244, 236, 216, 0.05) 10px,
+        transparent 10px,
+        transparent 20px
+      );
+    }
+
+    /* Polaroid Card */
+    .polaroid {
+      background: #FFFDF7;
+      padding: 12px 12px 28px 12px;
+      border: 1px solid #D5C7A9;
+      box-shadow: 3px 6px 14px rgba(44, 30, 22, 0.18);
+      transition: transform 0.3s ease, z-index 0.1s;
+    }
+    .polaroid:hover {
+      transform: scale(1.05) rotate(0deg) !important;
+      z-index: 20;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #E6D8B8;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #4A3222;
+      border: 2px solid #E6D8B8;
+    }
+  </style>
+</head>
+<body class="font-serif antialiased selection:bg-oranyeBata selection:text-krem">
+
+  <!-- TOP RUNNING TICKER / PENGUMUMAN JADUL -->
+  <div class="bg-kopi text-krem py-2 px-4 border-b-2 border-oranyeBata font-mono text-xs md:text-sm">
+    <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-green-400 animate-pulse"></span>
+        <span>BUKA 24 JAM NON-STOP • WI-FI KENCANG • BANYAK COLOKAN</span>
+      </div>
+      <div class="text-kremTua hidden sm:block">
+        "SEJAK 1984 — TEMPAT NGOPI, CERITA & GAGASAN BERKUMPUL"
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-40 bg-krem/95 backdrop-blur-sm border-b-2 border-kopi">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-full bg-oranyeBata border-2 border-kopi flex items-center justify-center text-krem font-display font-black text-xl shadow-[2px_2px_0px_#2C1E16] group-hover:rotate-12 transition-transform">
+          WA
+        </div>
+        <div>
+          <span class="font-display font-black text-2xl tracking-tight text-kopi block leading-none">WARKOP ASOY</span>
+          <span class="font-mono text-[11px] tracking-widest text-kopiSedang uppercase">Kopi & Kedai Nongkrong</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 font-mono text-sm font-bold">
+        <a href="#tentang" class="hover:text-oranyeBata transition-colors">SUASANA</a>
+        <a href="#menu" class="hover:text-oranyeBata transition-colors">DAFTAR MENU</a>
+        <a href="#fasilitas" class="hover:text-oranyeBata transition-colors">FASILITAS NONGKRONG</a>
+        <a href="#galeri" class="hover:text-oranyeBata transition-colors">ALBUM KENANGAN</a>
+        <a href="#lokasi" class="hover:text-oranyeBata transition-colors">LOKASI</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <!-- Tombol Radio Ambient -->
+        <button id="toggleRadioBtn" onclick="toggleAmbientAudio()" title="Putar Suasana Radio & Hujan Warkop"
+          class="flex items-center gap-2 bg-kremTua hover:bg-kopi hover:text-krem border-2 border-kopi px-3 py-1.5 font-mono text-xs font-bold transition-colors">
+          <span id="radioIcon">📻</span>
+          <span id="radioStatusText" class="hidden sm:inline">RADIO: MATI</span>
+        </button>
+
+        <!-- Tombol Buka Bon Pesanan -->
+        <button onclick="scrollToOrder()"
+          class="bg-oranyeBata hover:bg-kopi text-k
